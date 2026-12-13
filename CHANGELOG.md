@@ -2,6 +2,12 @@
 
 One entry per release, newest first, under a `## x.y.z` heading: a short summary, then a "What a repo must do" list, empty when there's nothing. `npx shipyard-kit@x.y.z update` prints the entries after a repo's installed release.
 
+## Unreleased
+
+Core's testing practice rules out mock drift by grounding boundary mocks in an independent source, and requires moving or reorganizing existing tests to leave the code under test unchanged and keep every case. The building module runs new tests before writing the code to confirm they fail for the missing behavior or export.
+
+### What a repo must do
+
 ## 0.1.3
 
 The adoption check is a new core page: the planning agent finds where a repo's own agent instructions, glossary and tooling conflict with the parts installed, and the human settles each one before the adoption merges. `init`'s next steps end with it, and say to delete a copied template that duplicates a file the repo keeps. A repo adopted earlier may run the check once.
