@@ -13,7 +13,7 @@ Tests are not verification. A Change is done only when it is verified.
 - Only behavior that can be wrong while the checks pass.
 - Tests sit at seams. The repo names its seams in the settings file, such as a package's exports or an app's routes. A test never reaches past a seam into internals.
 - Literal expected values. No tautologies, no tables restated from the source.
-- Mocks only at system boundaries.
+- Mocks only at system boundaries. A mock never returns, raises or writes what the real dependency wouldn't; ground it in an independent source, such as a recorded response, the dependency's docs or types, or a contract test.
 - Each test passes two checks: breaking the behavior fails it; changing internals without changing behavior keeps it green.
 - Tests assert on small fragments, never print or deep-compare large blobs such as data URIs, binaries or whole documents. Large output can crash the run that reads it.
 
@@ -21,6 +21,7 @@ Tests are not verification. A Change is done only when it is verified.
 
 - Every change to an existing test states its reason: the spec line it follows, a refactor or rename, a removed feature, or a stronger test.
 - A test change that alters asserted behavior comes with the spec change it follows.
+- Moving or reorganizing existing tests leaves the code under test unchanged and keeps every case.
 - Review looks for the test-change signals: an assertion moved from exact to loose, a case deleted while its code remains, expected values changed under an unchanged test name, a test that reads source or internals.
 - Loosening an assertion or deleting a case whose code remains is a blocking finding unless its stated reason holds.
 
